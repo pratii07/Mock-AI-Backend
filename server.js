@@ -8,12 +8,20 @@ connectDB();
 
 const app = express();
 
-// 👇 CORS FIX
-app.use(cors({
-  origin: "http://localhost:5173",
-  methods: ["GET", "POST"],
-  allowedHeaders: ["Content-Type"]
-}));
+// // ✅ FIXED CORS (localhost + Vercel)
+// app.use(cors({
+//   origin: [
+//     "http://localhost:5173",
+//     "https://mock-ai-frontend-ksgo.vercel.app"
+//   ],
+//   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+//   allowedHeaders: ["Content-Type", "Authorization"],
+//   credentials: true
+// }));
+app.use(cors());
+
+// 🔥 VERY IMPORTANT (preflight)
+// app.options("*", cors());
 
 app.use(express.json());
 
